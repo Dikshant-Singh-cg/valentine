@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffd6e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      text-align: center;
+    }
+
+    h1 {
+      color: #b3005e;
+      font-size: 40px;
+    }
+
+    p {
+      color: #7a003c;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      background: #ff4d88;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <p>Choose wisely…</p>
+  </div>
+
+  <button id="yesBtn">Yes 💖</button>
+
+ <script>
+  const btn = document.getElementById("yesBtn");
+  let tries = 0;
+  const maxTries = 10;
+
+  function moveButton() {
+    if (tries >= maxTries) return;
+
+    tries++;
+
+    if (tries >= maxTries) {
+      btn.style.position = "static";
+      return;
+    }
+
+    const x = Math.random() * (window.innerWidth - btn.clientWidth);
+    const y = Math.random() * (window.innerHeight - btn.clientHeight);
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  btn.addEventListener("mouseover", moveButton);
+  btn.addEventListener("touchstart", moveButton);
+
+  btn.addEventListener("click", () => {
+    if (tries < maxTries) return;
+
+    document.body.innerHTML = `
+      <div style="height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#ffd6e8;font-family:Arial;">
+        <div>
+          <div style="text-align:center; font-family:Arial;">
+          <h1 style="color:#b3005e;">Yay! 💕</h1>
+          <p>You’re officially my Valentine 😌</p>
+        </div>
+      </div>
+    `;
+  });
+</script>
+
+
+</body>
+</html>
